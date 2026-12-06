@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0c2856" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Омское метро — Магнат</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <script>if (window.innerWidth < 900) document.body.classList.add('panel-hidden');</script>
+  <header id="topbar">
+    <div class="brand">
+      <span class="brand-logo">М</span>
+      <div>
+        <div class="brand-title">Омское метро</div>
+        <div class="brand-sub">симулятор строительства</div>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat">
+        <div class="stat-label">Баланс</div>
+        <div class="stat-value" id="balance">0 ₽</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">Чистый доход</div>
+        <div class="stat-value income" id="income">+0 ₽/сек</div>
+      </div>
+      <div class="stat hide-sm">
+        <div class="stat-label">Станций</div>
+        <div class="stat-value" id="stationsCount">1 / 36</div>
+      </div>
+    </div>
+
+    <div class="controls">
+      <button id="btnPause" class="btn" title="Пауза (пробел)">⏸ Пауза</button>
+      <div class="seg-group">
+        <button id="btnSpeed1" class="btn seg active">1x</button>
+        <button id="btnSpeed2" class="btn seg">2x</button>
+      </div>
+      <button id="btnReset" class="btn danger" title="Сбросить прогресс">↺<span class="btn-lbl"> Начать заново</span></button>
+      <button id="btnPanel" class="btn" title="Показать/скрыть панель">☰</button>
+    </div>
+  </header>
+
+  <main id="layout">
+    <div id="mapWrap">
+      <canvas id="map"></canvas>
+      <div id="toasts"></div>
+      <div id="zoomCtl">
+        <button id="btnZoomIn" class="btn zoom" title="Приблизить (+)">+</button>
+        <button id="btnZoomOut" class="btn zoom" title="Отдалить (−)">−</button>
+        <button id="btnFit" class="btn zoom" title="Показать всю схему (0)">⤢</button>
+      </div>
+    </div>
+    <aside id="panel">
+      <section>
+        <h3>Ветки</h3>
+        <div id="linesList"></div>
+      </section>
+      <section>
+        <h3>Происшествия <span id="incCount" class="badge-count">0</span></h3>
+        <div id="incidentsList"></div>
+      </section>
+      <section class="help">
+        <h3>Как играть</h3>
+        <ul>
+          <li>Кликайте по <b>пульсирующим станциям</b> или ценникам, чтобы построить их.</li>
+          <li>Станции и перегоны приносят доход каждую секунду. Длинные ветки — выгоднее.</li>
+          <li>Сломанные объекты отмечены <b class="red">!</b> — кликните, чтобы оплатить ремонт.</li>
+          <li>Масштаб: колёсико мыши, щипок двумя пальцами или кнопки +/−. Перетаскивание — перемещение карты.</li>
+        </ul>
+      </section>
+      <section class="stats-box" id="statsBox"></section>
+    </aside>
+  </main>
+
+  <div id="tooltip" class="hidden"></div>
+
+  <div id="modal" class="hidden">
+    <div class="modal-card">
+      <h2>Начать заново?</h2>
+      <p>Весь прогресс (баланс, построенные станции, поломки) будет удалён без возможности восстановления.</p>
+      <div class="modal-actions">
+        <button id="modalCancel" class="btn">Отмена</button>
+        <button id="modalConfirm" class="btn danger">Да, сбросить</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Порядок важен: конфиг → геометрия/сеть → состояние → системы → рендер → UI → запуск -->
+  <script src="js/config.js"></script>
+  <script src="js/geometry.js"></script>
+  <script src="js/network.js"></script>
+  <script src="js/state.js"></script>
+  <script src="js/incidents.js"></script>
+  <script src="js/trains.js"></script>
+  <script src="js/renderer.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
